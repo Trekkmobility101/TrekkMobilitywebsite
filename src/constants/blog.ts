@@ -11,6 +11,19 @@ export type BlogContentBlock =
       role?: string;
     };
 
+export type BlogPressReference = {
+  outlet: string;
+  title: string;
+  url: string;
+  publishedNote?: string;
+};
+
+export type BlogInternalLink = {
+  label: string;
+  href: string;
+  description: string;
+};
+
 export type BlogPost = {
   slug: string;
   topic: string;
@@ -26,6 +39,9 @@ export type BlogPost = {
   bodyImageCaption: string;
   keyHighlights: string[];
   blocks: BlogContentBlock[];
+  pressReference?: BlogPressReference;
+  internalLinks?: BlogInternalLink[];
+  seoKeywords?: string[];
 };
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -385,13 +401,267 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "technology-driven-decentralisation-urban-transport-africa-guardian",
+    topic: "Press Coverage · Guardian Nigeria",
+    title:
+      "Why Technology-Driven Decentralisation Is Key to Transforming Urban Transport in Africa",
+    excerpt:
+      "As highlighted in The Guardian Nigeria following the Trekk Mobility Live product showcase, industry stakeholders are advocating for technology-driven decentralisation to lower capital barriers and empower local fleet operators.",
+    dateline: "LAGOS, NIGERIA",
+    publishedAt: "24 November 2026",
+    readingTime: "4 min read",
+    coverImage: "/images/assets/africa fleet.jpg",
+    coverAlt:
+      "Connected shared mobility fleet supporting decentralised urban transit across Africa",
+    bodyImage: "/images/assets/5r1rA.jpg",
+    bodyImageAlt:
+      "Electric micro-mobility vehicles ready for local community deployment",
+    bodyImageCaption:
+      "Technology-enabled shared fleets reduce over-reliance on centralised transport infrastructure.",
+    keyHighlights: [
+      "Featured in The Guardian Nigeria following the Trekk Mobility Live product showcase.",
+      "Technology lowers high capital and operational barriers that have historically limited private transport entry.",
+      "Localised fleets serve campuses, residential estates, and commercial business districts without custom software builds.",
+      "Commuters gain faster vehicle discovery via mobile apps, reducing wait times and long walks.",
+    ],
+    seoKeywords: [
+      "decentralised transport Africa",
+      "Trekk Mobility Guardian Nigeria",
+      "shared mobility technology",
+      "urban transit infrastructure Nigeria",
+      "fleet management platform Africa",
+    ],
+    pressReference: {
+      outlet: "The Guardian Nigeria",
+      title:
+        "Stakeholders advocate use of technology to decentralise transport services",
+      url: "https://guardian.ng/news/stakeholders-advocate-use-of-technology-to-decentralise-transport-services/",
+      publishedNote: "Featured Press Coverage · Product Showcase",
+    },
+    internalLinks: [
+      {
+        label: "Explore Trekk Solutions",
+        href: "/solutions",
+        description:
+          "See how Trekk enables campuses, estates, and commercial districts to launch localised fleets.",
+      },
+      {
+        label: "Platform Services & IoT",
+        href: "/services",
+        description:
+          "Discover our full-stack fleet dashboard, rider apps, and hardware-agnostic IoT connectivity.",
+      },
+      {
+        label: "Book a Platform Demo",
+        href: "/contact",
+        description:
+          "Speak with our team about launching a decentralised shared mobility operation.",
+      },
+    ],
+    blocks: [
+      {
+        type: "paragraph",
+        isLead: true,
+        text: "LAGOS, NIGERIA. 24 November 2026: Following Trekk Mobility's recent Trekk Mobility Live product showcase, The Guardian Nigeria reported on growing industry consensus around the need to use technology to decentralise transport services and reduce heavy reliance on centralised government infrastructure.",
+      },
+      {
+        type: "paragraph",
+        text: "Across rapidly growing African cities, high capital requirements and complex operational overheads have historically discouraged private entrepreneurs from entering the transit sector. As a result, urban mobility has remained concentrated among a handful of large operators and strained public systems.",
+      },
+      {
+        type: "quote",
+        text: "Technology serves as a vital tool to lower barriers to entry, making mobility services more accessible to a broader range of local operators, entrepreneurs, and communities.",
+        speaker: "Isaac Oyedokun",
+        role: "Chief Executive Officer & Co-founder, Trekk Mobility",
+      },
+      {
+        type: "paragraph",
+        text: "During the showcase, Trekk Mobility demonstrated how modern fleet operating systems eliminate the need for local operators to build software, IoT integrations, or payment rails from scratch. Instead, institutions and entrepreneurs can deploy branded, community-tailored transit networks in weeks.",
+      },
+      {
+        type: "paragraph",
+        text: "For commuters, tech-driven decentralisation translates into immediate practical benefits: riders can locate, unlock, and pay for nearby vehicles directly from their mobile devices, cutting down long walks and unpredictable wait times for conventional public transport.",
+      },
+      {
+        type: "paragraph",
+        text: "By focusing on closed and semi-closed ecosystems—including university campuses, residential estates, and commercial hubs—Trekk Mobility is enabling local partners to solve everyday last-mile movement challenges under their own brands while maintaining enterprise-grade visibility.",
+      },
+    ],
+  },
+  {
+    slug: "trekk-mobility-woos-partners-fleet-expansion-punch",
+    topic: "Press Coverage · The Punch",
+    title:
+      "Trekk Mobility Expands Fleet Partnership Model Across Campuses, Estates, and Commercial Hubs",
+    excerpt:
+      "Covered by The Punch, Trekk Mobility's Founding Partner Programme is recruiting 10 strategic partners to launch branded shared mobility fleets backed by full-stack IoT, payments, and maintenance support.",
+    dateline: "LAGOS, NIGERIA",
+    publishedAt: "24 November 2026",
+    readingTime: "4 min read",
+    coverImage: "/images/punch-trekk-isaac.webp",
+    coverAlt:
+      "Chief Executive Officer and Co-founder of Trekk Mobility, Isaac Oyedokun",
+    bodyImage: "/images/assets/X9aR5.jpg",
+    bodyImageAlt:
+      "Branded shared mobility operations for campuses and business parks",
+    bodyImageCaption:
+      "Partners gain turnkey fleet telemetry, local-currency billing, and operational guidance under their own brand.",
+    keyHighlights: [
+      "Reported by The Punch as Trekk Mobility opens its Founding Partner Programme to 10 strategic partners.",
+      "Transitions Trekk's six years of operational experience into a scalable B2B mobility operating system.",
+      "Includes a 12-month price lock on per-vehicle monthly fees, priority support, and a strategy session.",
+      "Designed for universities, residential estates, resorts, business parks, and commercial facilities.",
+    ],
+    seoKeywords: [
+      "Trekk Mobility Punch Nigeria",
+      "Founding Partner Programme",
+      "fleet expansion Africa",
+      "B2B shared mobility platform",
+      "launch electric scooter fleet",
+    ],
+    pressReference: {
+      outlet: "The Punch",
+      title: "Mobility start-up woos partners for fleet expansion",
+      url: "https://punchng.com/mobility-start-up-woos-partners-for-fleet-expansion/",
+      publishedNote: "Featured Press Coverage · Fleet Expansion",
+    },
+    internalLinks: [
+      {
+        label: "Partner With Trekk",
+        href: "/partners",
+        description:
+          "Explore partnership tracks for fleet operators, property managers, and capital partners.",
+      },
+      {
+        label: "View Transparent Pricing",
+        href: "/pricing",
+        description:
+          "Review local-currency billing and per-vehicle plans built for emerging markets.",
+      },
+      {
+        label: "Fleet ROI Calculator",
+        href: "/calculator",
+        description:
+          "Model your fleet budget, unit economics, and payback timeline before launching.",
+      },
+    ],
+    blocks: [
+      {
+        type: "paragraph",
+        isLead: true,
+        text: "LAGOS, NIGERIA. 24 November 2026: As reported by The Punch, Lagos-based mobility technology company Trekk Mobility has launched its Founding Partner Programme, inviting its first 10 strategic partners to establish and scale branded shared mobility fleets across high-demand communities.",
+      },
+      {
+        type: "paragraph",
+        text: "The initiative marks Trekk Mobility's strategic evolution from running direct-to-consumer electric scooter services to powering a full B2B platform model. Organisations—from university campuses and residential estates to resorts and commercial business parks—can now launch micro-mobility fleets without building complex backend infrastructure.",
+      },
+      {
+        type: "quote",
+        text: "The biggest challenge in running a sustainable mobility business goes far beyond acquiring vehicles—it lies in real-time fleet monitoring, IoT connectivity, payments, maintenance, and customer management.",
+        speaker: "Isaac Oyedokun",
+        role: "Chief Executive Officer & Co-founder, Trekk Mobility",
+      },
+      {
+        type: "paragraph",
+        text: "Through the Founding Partner Programme, participating businesses receive a comprehensive launch package: a 12-month price lock on per-vehicle monthly technology fees, priority technical support, a complimentary fleet strategy session tailored to their location, and a structured three-month maintenance review.",
+      },
+      {
+        type: "paragraph",
+        text: "Crucially, partners retain full brand ownership of their rider experience while leveraging Trekk's tested operational playbooks and local-currency billing support—removing foreign-exchange friction for operators across Africa and beyond.",
+      },
+    ],
+  },
+  {
+    slug: "trekk-mobility-ceo-calls-for-tech-driven-decentralization-headtopics",
+    topic: "Press Coverage · HeadTopics",
+    title:
+      "Lowering Barriers to Shared Mobility: Highlights from Trekk Mobility CEO's Call for Tech-Driven Decentralisation",
+    excerpt:
+      "Featured on HeadTopics Nigeria, Trekk Mobility CEO Isaac Oyedokun explains how democratising IoT connectivity, fleet monitoring, and digital payments empowers independent operators to solve local transit gaps.",
+    dateline: "LAGOS, NIGERIA",
+    publishedAt: "24 November 2026",
+    readingTime: "4 min read",
+    coverImage: "/images/assets/hotel fleet.jpg",
+    coverAlt:
+      "Localised hospitality and community shared mobility vehicles powered by Trekk OS",
+    bodyImage: "/images/assets/OAODt.jpg",
+    bodyImageAlt:
+      "Digital fleet management and IoT telematics for independent operators",
+    bodyImageCaption:
+      "Democratising backend infrastructure lets independent operators launch tailored community transit networks.",
+    keyHighlights: [
+      "Highlighted by HeadTopics Nigeria following Trekk Mobility's virtual product showcase and media briefing.",
+      "Explains how shared backend infrastructure lowers capital barriers for independent mobility entrepreneurs.",
+      "Unifies IoT connectivity, live fleet monitoring, digital payments, and maintenance tracking in one OS.",
+      "Empowers localised micro-ecosystems to solve recurring community transit challenges.",
+    ],
+    seoKeywords: [
+      "Trekk Mobility CEO decentralization",
+      "HeadTopics Trekk Mobility",
+      "shared mobility operating system",
+      "IoT fleet management Africa",
+      "mobility entrepreneurship",
+    ],
+    pressReference: {
+      outlet: "HeadTopics Nigeria",
+      title: "Trekk Mobility CEO calls for tech-driven decentralization",
+      url: "https://ng.headtopics.com/news/trekk-mobility-ceo-calls-for-tech-driven-decentralization-90216691",
+      publishedNote: "Featured Press Coverage · Executive Keynote",
+    },
+    internalLinks: [
+      {
+        label: "About Trekk Mobility",
+        href: "/about",
+        description:
+          "Learn about our mission, co-founders, and Africa-first mobility engineering.",
+      },
+      {
+        label: "Official Launch Showcase",
+        href: "/launch",
+        description:
+          "Revisit the Trekk Mobility Live launch agenda, speaker lineup, and partner tracks.",
+      },
+      {
+        label: "Start Your Mobility Business",
+        href: "/contact",
+        description:
+          "Connect with our team to request a live sandbox walkthrough and strategy call.",
+      },
+    ],
+    blocks: [
+      {
+        type: "paragraph",
+        isLead: true,
+        text: "LAGOS, NIGERIA. 24 November 2026: Highlighted in HeadTopics Nigeria's coverage of the Trekk Mobility Live virtual product showcase, Chief Executive Officer Isaac Oyedokun called for tech-driven decentralisation as a practical catalyst to unlock independent mobility entrepreneurship.",
+      },
+      {
+        type: "paragraph",
+        text: "Traditionally, launching a transport or vehicle-sharing operation required heavy upfront capital—not only for vehicles, but for custom software engineering, hardware telemetry integration, and payment gateway compliance. That barrier kept innovation concentrated in a few centralised legacy structures.",
+      },
+      {
+        type: "quote",
+        text: "By opening up backend capabilities—IoT connectivity, fleet monitoring, digital payments, and maintenance tracking—external partners can run branded shared-mobility fleets without building complex infrastructure from scratch.",
+        speaker: "Isaac Oyedokun",
+        role: "Chief Executive Officer & Co-founder, Trekk Mobility",
+      },
+      {
+        type: "paragraph",
+        text: "Trekk Mobility's operating system packages white-label rider applications, an operator web command center, and hardware-agnostic IoT support into a single integrated platform. Whether managing 20 vehicles on a campus or hundreds across multiple commercial districts, operators gain immediate operational control.",
+      },
+      {
+        type: "paragraph",
+        text: "As localised micro-ecosystems adopt shared electric mobility, tech-driven decentralisation offers a scalable blueprint for faster, cleaner, and more financially sustainable movement across emerging markets.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((post) => post.slug === slug);
 }
 
-export function getRelatedBlogPosts(currentSlug: string): BlogPost[] {
-  return BLOG_POSTS.filter((post) => post.slug !== currentSlug);
+export function getRelatedBlogPosts(currentSlug: string, limit = 2): BlogPost[] {
+  return BLOG_POSTS.filter((post) => post.slug !== currentSlug).slice(0, limit);
 }
 

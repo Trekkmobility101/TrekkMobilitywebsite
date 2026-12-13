@@ -11,8 +11,10 @@ import {
   Check,
   CheckCircle2,
   Clock,
+  ExternalLink,
   Link2,
   MapPin,
+  Newspaper,
   Printer,
   Quote,
 } from "lucide-react";
@@ -211,10 +213,88 @@ export default function BlogPostView({
                 </React.Fragment>
               );
             })}
+
+            {/* External Press Coverage Backlink */}
+            {post.pressReference && (
+              <div className="mt-10 rounded-2xl border border-[#12D18E]/30 bg-[#F4FBF7] p-6 sm:p-7 space-y-3">
+                <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#0B875B]">
+                  <Newspaper className="size-4 text-[#12D18E]" />
+                  <span>
+                    {post.pressReference.publishedNote || "Featured Press Coverage"}
+                  </span>
+                </div>
+                <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                  Originally reported by{" "}
+                  <strong className="text-[#0B1813]">
+                    {post.pressReference.outlet}
+                  </strong>
+                  :{" "}
+                  <a
+                    href={post.pressReference.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#0B875B] underline decoration-[#12D18E]/60 underline-offset-4 hover:text-[#0B1813] transition-colors inline-flex items-center gap-1"
+                  >
+                    <span>{post.pressReference.title}</span>
+                    <ExternalLink className="size-3.5 shrink-0" />
+                  </a>
+                </p>
+              </div>
+            )}
+
+            {/* Internal Links for Topic Exploration */}
+            {post.internalLinks && post.internalLinks.length > 0 && (
+              <div className="mt-8 rounded-2xl border border-border bg-white p-6 sm:p-7 space-y-4">
+                <p className="text-xs font-extrabold uppercase tracking-widest text-[#0B875B]">
+                  Explore Trekk Mobility
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {post.internalLinks.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="group rounded-xl border border-border/80 bg-[#FAFDFB] p-4 space-y-1.5 transition-all hover:border-[#12D18E] hover:shadow-sm"
+                    >
+                      <span className="inline-flex items-center gap-1 text-sm font-bold text-[#0B1813] group-hover:text-[#0B875B] transition-colors">
+                        <span>{item.label}</span>
+                        <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {item.description}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Sticky Sidebar */}
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+            {/* External Press Reference Sidebar Card */}
+            {post.pressReference && (
+              <div className="rounded-2xl border border-[#12D18E]/30 bg-[#F4FBF7] p-6 shadow-sm space-y-3">
+                <p className="text-xs font-extrabold uppercase tracking-widest text-[#0B875B]">
+                  Featured In
+                </p>
+                <p className="font-display text-lg font-extrabold text-[#0B1813]">
+                  {post.pressReference.outlet}
+                </p>
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  {post.pressReference.title}
+                </p>
+                <a
+                  href={post.pressReference.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0B875B] hover:text-[#0B1813] transition-colors pt-1"
+                >
+                  <span>Read Original Press Article</span>
+                  <ExternalLink className="size-3.5" />
+                </a>
+              </div>
+            )}
+
             {/* Key Highlights */}
             <div className="rounded-2xl border border-border bg-white p-6 shadow-sm space-y-4">
               <p className="text-xs font-extrabold uppercase tracking-widest text-[#0B875B]">
