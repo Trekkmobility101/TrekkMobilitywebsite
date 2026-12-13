@@ -409,7 +409,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "As highlighted in The Guardian Nigeria following the Trekk Mobility Live product showcase, industry stakeholders are advocating for technology-driven decentralisation to lower capital barriers and empower local fleet operators.",
     dateline: "LAGOS, NIGERIA",
-    publishedAt: "24 November 2026",
+    publishedAt: "13 December 2026",
     readingTime: "4 min read",
     coverImage: "/images/assets/africa fleet.jpg",
     coverAlt:
@@ -463,7 +463,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "paragraph",
         isLead: true,
-        text: "LAGOS, NIGERIA. 24 November 2026: Following Trekk Mobility's recent Trekk Mobility Live product showcase, The Guardian Nigeria reported on growing industry consensus around the need to use technology to decentralise transport services and reduce heavy reliance on centralised government infrastructure.",
+        text: "LAGOS, NIGERIA. 13 December 2026: Following Trekk Mobility's recent Trekk Mobility Live product showcase, The Guardian Nigeria reported on growing industry consensus around the need to use technology to decentralise transport services and reduce heavy reliance on centralised government infrastructure.",
       },
       {
         type: "paragraph",
@@ -497,7 +497,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Covered by The Punch, Trekk Mobility's Founding Partner Programme is recruiting 10 strategic partners to launch branded shared mobility fleets backed by full-stack IoT, payments, and maintenance support.",
     dateline: "LAGOS, NIGERIA",
-    publishedAt: "24 November 2026",
+    publishedAt: "13 December 2026",
     readingTime: "4 min read",
     coverImage: "/images/punch-trekk-isaac.webp",
     coverAlt:
@@ -550,7 +550,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "paragraph",
         isLead: true,
-        text: "LAGOS, NIGERIA. 24 November 2026: As reported by The Punch, Lagos-based mobility technology company Trekk Mobility has launched its Founding Partner Programme, inviting its first 10 strategic partners to establish and scale branded shared mobility fleets across high-demand communities.",
+        text: "LAGOS, NIGERIA. 13 December 2026: As reported by The Punch, Lagos-based mobility technology company Trekk Mobility has launched its Founding Partner Programme, inviting its first 10 strategic partners to establish and scale branded shared mobility fleets across high-demand communities.",
       },
       {
         type: "paragraph",
@@ -580,7 +580,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Featured on HeadTopics Nigeria, Trekk Mobility CEO Isaac Oyedokun explains how democratising IoT connectivity, fleet monitoring, and digital payments empowers independent operators to solve local transit gaps.",
     dateline: "LAGOS, NIGERIA",
-    publishedAt: "24 November 2026",
+    publishedAt: "13 December 2026",
     readingTime: "4 min read",
     coverImage: "/images/assets/hotel fleet.jpg",
     coverAlt:
@@ -633,7 +633,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "paragraph",
         isLead: true,
-        text: "LAGOS, NIGERIA. 24 November 2026: Highlighted in HeadTopics Nigeria's coverage of the Trekk Mobility Live virtual product showcase, Chief Executive Officer Isaac Oyedokun called for tech-driven decentralisation as a practical catalyst to unlock independent mobility entrepreneurship.",
+        text: "LAGOS, NIGERIA. 13 December 2026: Highlighted in HeadTopics Nigeria's coverage of the Trekk Mobility Live virtual product showcase, Chief Executive Officer Isaac Oyedokun called for tech-driven decentralisation as a practical catalyst to unlock independent mobility entrepreneurship.",
       },
       {
         type: "paragraph",
@@ -663,5 +663,77 @@ export function getBlogPostBySlug(slug: string): BlogPost | undefined {
 
 export function getRelatedBlogPosts(currentSlug: string, limit = 2): BlogPost[] {
   return BLOG_POSTS.filter((post) => post.slug !== currentSlug).slice(0, limit);
+}
+
+const MONTH_NAME_TO_INDEX: Record<string, number> = {
+  january: 0,
+  february: 1,
+  march: 2,
+  april: 3,
+  may: 4,
+  june: 5,
+  july: 6,
+  august: 7,
+  september: 8,
+  october: 9,
+  november: 10,
+  december: 11,
+};
+
+/**
+ * Parses a blog `publishedAt` string (e.g. "24 November 2026" or "2026-11-24")
+ * into a local Date without UTC offset drift.
+ */
+export function parseBlogPublishedDate(publishedAt: string): Date | null {
+  const trimmed = publishedAt.trim();
+
+  const dmyMatch = trimmed.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+  if (dmyMatch) {
+    const [, dayStr, monthStr, yearStr] = dmyMatch;
+    if (dayStr && monthStr && yearStr) {
+      const day = Number(dayStr);
+      const monthIndex = MONTH_NAME_TO_INDEX[monthStr.toLowerCase()];
+      const year = Number(yearStr);
+      if (monthIndex !== undefined && !Number.isNaN(day) && !Number.isNaN(year)) {
+        return new Date(year, monthIndex, day);
+      }
+    }
+  }
+
+  const isoMatch = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (isoMatch) {
+    const [, yearStr, monthStr, dayStr] = isoMatch;
+    if (yearStr && monthStr && dayStr) {
+      const year = Number(yearStr);
+      const monthIndex = Number(monthStr) - 1;
+      const day = Number(dayStr);
+      return new Date(year, monthIndex, day);
+    }
+  }
+
+  const fallback = new Date(trimmed);
+  return Number.isNaN(fallback.getTime()) ? null : fallback;
+}
+
+/**
+ * Formats a Date (or `publishedAt` string) to a canonical "YYYY-MM-DD" key.
+ */
+export function toBlogDateKey(input: Date | string): string {
+  const date = typeof input === "string" ? parseBlogPublishedDate(input) : input;
+  if (!date) return "";
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export function formatBlogDateKeyLabel(dateKey: string): string {
+  const date = parseBlogPublishedDate(dateKey);
+  if (!date) return dateKey;
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 }
 

@@ -5,6 +5,7 @@ import {
   BLOG_POSTS,
   getBlogPostBySlug,
   getRelatedBlogPosts,
+  toBlogDateKey,
 } from "@src/constants/blog";
 
 type BlogPostPageProps = {
@@ -62,7 +63,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     headline: post.title,
     description: post.excerpt,
     image: `https://www.trekkmobility.com${post.coverImage}`,
-    datePublished: "2026-11-24",
+    datePublished: toBlogDateKey(post.publishedAt) || "2026-11-24",
     author: {
       "@type": "Organization",
       name: "Trekk Mobility",
