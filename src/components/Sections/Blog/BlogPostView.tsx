@@ -138,10 +138,18 @@ export default function BlogPostView({
           >
             <Image
               src={post.coverImage}
+              alt=""
+              fill
+              aria-hidden="true"
+              className="object-cover scale-110 blur-2xl opacity-45"
+              sizes="(max-width: 1280px) 100vw, 1200px"
+            />
+            <Image
+              src={post.coverImage}
               alt={post.coverAlt}
               fill
               priority
-              className="object-cover"
+              className="object-contain object-center"
               sizes="(max-width: 1280px) 100vw, 1200px"
             />
           </motion.div>
@@ -368,12 +376,20 @@ export default function BlogPostView({
                   href={`/blog/${related.slug}`}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#12D18E]/60 hover:shadow-lg"
                 >
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1813]">
+                  <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#0B1813] shrink-0">
+                    <Image
+                      src={related.coverImage}
+                      alt=""
+                      fill
+                      aria-hidden="true"
+                      className="object-cover scale-110 blur-xl opacity-45"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
                     <Image
                       src={related.coverImage}
                       alt={related.coverAlt}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   </div>
