@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -9,13 +9,12 @@ import {
   ArrowRight,
   ArrowUpNarrowWide,
   Calendar,
-  Clock,
-  MapPin,
   RotateCcw,
   X,
 } from "lucide-react";
 import Dropdown from "@src/components/Dropdown";
 import DateCalendarDropdown from "@src/components/Dropdown/DateCalendarDropdown";
+import Pagination from "@src/components/Pagination";
 import {
   BLOG_POSTS,
   formatBlogDateKeyLabel,
@@ -25,10 +24,14 @@ import {
 
 type SortOrder = "new-old" | "old-new";
 
+const POSTS_PER_PAGE = 20;
+
 export default function BlogGrid() {
   const [selectedTopic, setSelectedTopic] = useState<string>("All");
   const [sortOrder, setSortOrder] = useState<SortOrder>("new-old");
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const sectionRef = useRef<HTMLElement>(null);
 
   const topics = useMemo(() => {
     const unique = Array.from(new Set(BLOG_POSTS.map((p) => p.topic)));
@@ -82,19 +85,49 @@ export default function BlogGrid() {
     return sorted.map((item) => item.post);
   }, [topicFilteredPosts, selectedDate, sortOrder]);
 
-  const [featuredPost, ...remainingPosts] = filteredPosts;
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / POSTS_PER_PAGE));
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+
+  const paginatedPosts = useMemo(() => {
+    const startIndex = (safeCurrentPage - 1) * POSTS_PER_PAGE;
+    return filteredPosts.slice(startIndex, startIndex + POSTS_PER_PAGE);
+  }, [filteredPosts, safeCurrentPage]);
 
   const hasActiveFilters =
     selectedTopic !== "All" || selectedDate !== null || sortOrder !== "new-old";
+
+  const handleTopicChange = (topic: string) => {
+    setSelectedTopic(topic);
+    setCurrentPage(1);
+  };
+
+  const handleSortChange = (order: SortOrder) => {
+    setSortOrder(order);
+    setCurrentPage(1);
+  };
+
+  const handleDateChange = (dateKey: string | null) => {
+    setSelectedDate(dateKey);
+    setCurrentPage(1);
+  };
 
   const handleResetFilters = () => {
     setSelectedTopic("All");
     setSelectedDate(null);
     setSortOrder("new-old");
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
-    <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-12">
+    <section
+      ref={sectionRef}
+      className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-12"
+    >
       {/* Topic, Sort & Calendar Filter Bar */}
       <div className="space-y-4 border-b border-border/70 pb-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -105,7 +138,7 @@ export default function BlogGrid() {
                 <button
                   key={topic}
                   type="button"
-                  onClick={() => setSelectedTopic(topic)}
+                  onClick={() => handleTopicChange(topic)}
                   className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                     active
                       ? "bg-[#0B1813] text-white shadow-sm"
@@ -133,7 +166,7 @@ export default function BlogGrid() {
                 },
               ]}
               value={sortOrder}
-              onChange={(val) => setSortOrder(val as SortOrder)}
+              onChange={(val) => handleSortChange(val as SortOrder)}
               variant="pill"
               size="sm"
               triggerClassName="h-9 rounded-full px-3.5 text-xs sm:text-sm font-semibold cursor-pointer"
@@ -142,7 +175,7 @@ export default function BlogGrid() {
 
             <DateCalendarDropdown
               selectedDate={selectedDate}
-              onSelectDate={setSelectedDate}
+              onSelectDate={handleDateChange}
               articleCountsByDate={articleCountsByDate}
               defaultMonth={latestPostDate}
               placeholder="All Dates"
@@ -151,7 +184,7 @@ export default function BlogGrid() {
             {selectedDate && (
               <button
                 type="button"
-                onClick={() => setSelectedDate(null)}
+                onClick={() => handleDateChange(null)}
                 className="inline-flex h-9 items-center gap-1 rounded-full border border-border bg-white px-3 text-xs font-semibold text-muted-foreground transition-colors hover:border-[#12D18E] hover:text-foreground cursor-pointer"
                 aria-label="Clear selected date filter"
               >
@@ -212,101 +245,43 @@ export default function BlogGrid() {
         </div>
       )}
 
-      {/* Featured Lead Release */}
-      {featuredPost && (
-        <motion.article
-          key={featuredPost.slug}
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="group overflow-hidden rounded-3xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-[#12D18E]/60 hover:shadow-xl"
-        >
-          <Link
-            href={`/blog/${featuredPost.slug}`}
-            className="grid grid-cols-1 lg:grid-cols-12 items-stretch"
-          >
-            <div className="relative lg:col-span-6 min-h-[260px] sm:min-h-[340px] overflow-hidden bg-[#0B1813]">
-              <Image
-                src={featuredPost.coverImage}
-                alt={featuredPost.coverAlt}
-                fill
-                priority
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-            </div>
-
-            <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-muted-foreground">
-                  <span className="rounded-full bg-[#12D18E]/10 px-3 py-1 font-semibold text-[#0B875B]">
-                    {featuredPost.topic}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="size-3.5 text-[#12D18E]" />
-                    {featuredPost.dateline}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Calendar className="size-3.5 text-[#12D18E]" />
-                    {featuredPost.publishedAt}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Clock className="size-3.5 text-[#12D18E]" />
-                    {featuredPost.readingTime}
-                  </span>
-                </div>
-
-                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-foreground leading-snug tracking-tight group-hover:text-[#0B875B] transition-colors">
-                  {featuredPost.title}
-                </h2>
-
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  {featuredPost.excerpt}
-                </p>
-              </div>
-
-              <div className="pt-2 flex items-center justify-between border-t border-border/60">
-                <span className="inline-flex items-center gap-2 text-sm font-bold text-[#0B1813] group-hover:text-[#0B875B] transition-colors">
-                  <span>Read Article</span>
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  Featured Story
-                </span>
-              </div>
-            </div>
-          </Link>
-        </motion.article>
-      )}
-
-      {/* Remaining Press Releases Grid */}
-      {remainingPosts.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {remainingPosts.map((post, idx) => (
+      {/* Responsive Uniform Blog Cards Grid */}
+      {paginatedPosts.length > 0 && (
+        <div className="space-y-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+            {paginatedPosts.map((post, idx) => (
             <motion.article
               key={post.slug}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, ease: "easeOut", delay: idx * 0.08 }}
-              className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#12D18E]/60 hover:shadow-xl"
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.4, ease: "easeOut", delay: Math.min(idx, 5) * 0.06 }}
+              className="group h-full flex flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#12D18E]/60 hover:shadow-xl"
             >
               <Link href={`/blog/${post.slug}`} className="flex flex-col h-full">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B1813]">
+                <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#0B1813] shrink-0">
+                  <Image
+                    src={post.coverImage}
+                    alt=""
+                    fill
+                    aria-hidden="true"
+                    className="object-cover scale-110 blur-xl opacity-45"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
                   <Image
                     src={post.coverImage}
                     alt={post.coverAlt}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    priority={idx < 3}
+                    className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
                 </div>
 
-                <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between space-y-5">
+                <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-5">
                   <div className="space-y-3">
-                    <div className="flex flex-wrap items-center gap-2.5 text-xs text-muted-foreground">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground min-h-[1.75rem]">
                       <span className="rounded-full bg-[#12D18E]/10 px-2.5 py-0.5 font-semibold text-[#0B875B]">
                         {post.topic}
                       </span>
@@ -316,16 +291,16 @@ export default function BlogGrid() {
                       <span>{post.readingTime}</span>
                     </div>
 
-                    <h3 className="font-display text-xl sm:text-2xl font-extrabold text-foreground leading-snug tracking-tight group-hover:text-[#0B875B] transition-colors">
+                    <h2 className="font-display text-lg sm:text-xl font-extrabold text-foreground leading-snug tracking-tight line-clamp-3 min-h-[4.5rem] sm:min-h-[5.25rem] group-hover:text-[#0B875B] transition-colors">
                       {post.title}
-                    </h3>
+                    </h2>
 
-                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
+                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 min-h-[4.25rem]">
                       {post.excerpt}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-border/60 flex items-center justify-between">
+                  <div className="pt-4 border-t border-border/60 flex items-center justify-between mt-auto">
                     <span className="inline-flex items-center gap-2 text-sm font-bold text-[#0B1813] group-hover:text-[#0B875B] transition-colors">
                       <span>Read Article</span>
                       <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
@@ -337,7 +312,17 @@ export default function BlogGrid() {
                 </div>
               </Link>
             </motion.article>
-          ))}
+            ))}
+          </div>
+
+          <Pagination
+            currentPage={safeCurrentPage}
+            totalItems={filteredPosts.length}
+            pageSize={POSTS_PER_PAGE}
+            onPageChange={handlePageChange}
+            itemLabel={filteredPosts.length === 1 ? "article" : "articles"}
+            showWhenSinglePage
+          />
         </div>
       )}
     </section>

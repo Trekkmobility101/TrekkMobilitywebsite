@@ -411,9 +411,9 @@ export const BLOG_POSTS: BlogPost[] = [
     dateline: "LAGOS, NIGERIA",
     publishedAt: "13 December 2026",
     readingTime: "4 min read",
-    coverImage: "/images/assets/africa fleet.jpg",
+    coverImage: "/images/team-scooters.jpg",
     coverAlt:
-      "Connected shared mobility fleet supporting decentralised urban transit across Africa",
+      "Trekk Mobility riders with yellow shared electric scooters across a Nigerian community walkway",
     bodyImage: "/images/assets/5r1rA.jpg",
     bodyImageAlt:
       "Electric micro-mobility vehicles ready for local community deployment",
