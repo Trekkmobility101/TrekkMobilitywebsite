@@ -115,14 +115,24 @@ export default function Navbar() {
         <div className="container mx-auto flex h-16 lg:h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2 group shrink-0">
-            <div className="relative h-11 w-24 sm:w-28">
+            <div className="relative h-9 w-36 sm:h-10 sm:w-44">
               <Image
-                src="/images/logo-main.png"
+                src="/images/logo-main.svg"
                 alt="Trekk Mobility"
                 fill
                 className={cn(
                   "object-contain object-left transition duration-200 group-hover:opacity-90",
-                  isLight ? "brightness-100 dark:brightness-0 dark:invert" : "brightness-0 invert"
+                  isLight ? "block dark:hidden" : "hidden"
+                )}
+                priority
+              />
+              <Image
+                src="/images/logo-white.svg"
+                alt="Trekk Mobility"
+                fill
+                className={cn(
+                  "object-contain object-left transition duration-200 group-hover:opacity-90",
+                  isLight ? "hidden dark:block" : "block"
                 )}
                 priority
               />
@@ -525,13 +535,13 @@ export default function Navbar() {
                 <Link
                   href="/"
                   onClick={() => setIsOpen(false)}
-                  className="relative h-9 w-24"
+                  className="relative h-9 w-36"
                 >
                   <Image
-                    src="/images/logo-main.png"
+                    src="/images/logo-white.svg"
                     alt="Trekk Mobility"
                     fill
-                    className="object-contain object-left brightness-0 invert"
+                    className="object-contain object-left"
                   />
                 </Link>
                 <button

@@ -26,12 +26,12 @@ export default function Footer() {
           {/* Brand Column (2 cols) */}
           <div className="lg:col-span-2 space-y-5">
             <Link href="/" className="inline-block">
-              <div className="relative h-12 w-32">
+              <div className="relative h-11 w-44">
                 <Image
-                  src="/images/logo-main.png"
+                  src="/images/logo-white.svg"
                   alt="Trekk Mobility"
                   fill
-                  className="object-contain object-left brightness-0 invert"
+                  className="object-contain object-left"
                 />
               </div>
             </Link>

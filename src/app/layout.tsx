@@ -12,9 +12,13 @@ export const metadata: Metadata = {
   description:
     "Trekk Mobility powers the next generation of shared and rental mobility in Africa and beyond with rider apps, operator dashboards, IoT integration, and automated payments.",
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/images/logo/favicon-trekk.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.png", type: "image/png", sizes: "192x192" },
+    ],
     shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   keywords: [
     "Trekk Mobility",
@@ -34,7 +38,7 @@ export const metadata: Metadata = {
     siteName: "Trekk Mobility",
     images: [
       {
-        url: "/images/logo-main.png",
+        url: "/images/og-logo.png",
         width: 1200,
         height: 630,
         alt: "Trekk Mobility Platform",
